@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'ESSENCE | ร้านน้ำหอมออนไลน์</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-semibold tracking-widest text-stone-900">L'ESSENCE</a>
+            <div class="hidden md:flex space-x-8 text-sm text-stone-600">
+                <a href="#products" class="hover:text-amber-700 transition">คอลเลกชันทั้งหมด</a>
+                <a href="#about" class="hover:text-amber-700 transition">เกี่ยวกับกลิ่นหอม</a>
+            </div>
+            <button onclick="toggleCart()" class="relative flex items-center space-x-2 bg-stone-900 text-white px-4 py-2 rounded-full text-sm hover:bg-stone-700 transition">
+                <span>ตะกร้าสินค้า</span>
+                <span id="cart-count" class="bg-amber-600 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-stone-900 text-white py-20 px-4 text-center relative overflow-hidden">
+        <div class="max-w-3xl mx-auto relative z-10">
+            <p class="text-amber-400 tracking-widest text-xs uppercase mb-3">Eau de Parfum Collection</p>
+            <h1 class="text-4xl md:text-5xl font-light mb-6 leading-tight">ค้นพบเอกลักษณ์ความหอม<br>ที่สะท้อนตัวตนของคุณ</h1>
+            <p class="text-stone-300 font-light mb-8 text-sm md:text-base">คัดสรรหัวน้ำหอมนำเข้าจากฝรั่งเศส ติดทนนาน 8-12 ชั่วโมง พร้อมบริการจัดส่งทั่วประเทศ</p>
+            <a href="#products" class="inline-block bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 rounded-full text-sm transition">เลือกชมน้ำหอม</a>
+        </div>
+    </header>
+
+    <!-- Filter & Products -->
+    <main id="products" class="max-w-6xl mx-auto px-4 py-16">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+            <h2 class="text-2xl font-medium text-stone-900">สินค้าแนะนำ</h2>
+            <!-- Category Filter -->
+            <div class="flex flex-wrap gap-2" id="filter-buttons">
+                <button onclick="filterProducts('all')" class="filter-btn active bg-stone-900 text-white px-4 py-1.5 rounded-full text-sm transition">ทั้งหมด</button>
+                <button onclick="filterProducts('floral')" class="filter-btn bg-white border border-stone-300 text-stone-600 hover:border-stone-900 px-4 py-1.5 rounded-full text-sm transition">กลิ่นดอกไม้ (Floral)</button>
+                <button onclick="filterProducts('woody')" class="filter-btn bg-white border border-stone-300 text-stone-600 hover:border-stone-900 px-4 py-1.5 rounded-full text-sm transition">กลิ่นไม้หอม (Woody)</button>
+                <button onclick="filterProducts('fresh')" class="filter-btn bg-white border border-stone-300 text-stone-600 hover:border-stone-900 px-4 py-1.5 rounded-full text-sm transition">กลิ่นสดชื่น (Fresh)</button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Products will be injected here by JavaScript -->
+        </div>
+    </main>
+
+    <!-- About Section -->
+    <section id="about" class="bg-white border-t border-stone-200 py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-2xl font-medium mb-4">ทำไมต้องเลือก L'ESSENCE</h2>
+            <p class="text-stone-600 text-sm leading-relaxed">น้ำหอมทุกขวดผ่านการบ่มกลิ่นอย่างพิถีพิถัน ปราศจากสารกันเสียที่เป็นอันตรายต่อผิว บรรจุในขวดแก้วดีไซน์เรียบหรู เหมาะสำหรับใช้ในชีวิตประจำวันและโอกาสพิเศษ</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-8 text-center text-xs">
+        <p>© 2026 L'ESSENCE Perfume Store. All rights reserved.</p>
+    </footer>
+
+    <!-- Cart Drawer (Slide-over) -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/50 z-50 hidden justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col justify-between p-6 shadow-2xl">
+            <div>
+                <div class="flex justify-between items-center border-b pb-4">
+                    <h3 class="text-lg font-medium">ตะกร้าสินค้าของคุณ</h3>
+                    <button onclick="toggleCart()" class="text-stone-400 hover:text-stone-900 text-2xl">&times;</button>
+                </div>
+                <div id="cart-items" class="mt-4 space-y-4 max-h-[60vh] overflow-y-auto">
+                    <!-- Cart items injected here -->
+                </div>
+            </div>
+
+            <div class="border-t pt-4">
+                <div class="flex justify-between text-base font-medium mb-4">
+                    <span>ยอดรวมทั้งหมด</span>
+                    <span id="cart-total">0 บาท</span>
+                </div>
+                <button onclick="openCheckout()" id="checkout-btn" disabled class="w-full bg-amber-600 disabled:bg-stone-300 text-white py-3 rounded-lg font-medium hover:bg-amber-700 transition">
+                    ดำเนินการชำระเงิน
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-lg font-medium">ชำระเงินและที่อยู่จัดส่ง</h3>
+                <button onclick="closeCheckout()" class="text-stone-400 hover:text-stone-900 text-2xl">&times;</button>
+            </div>
+            <form onsubmit="submitOrder(event)" class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-stone-600 mb-1">ชื่อ-นามสกุล ผู้รับ</label>
+                    <input type="text" required placeholder="เช่น สมชาย ใจดี" class="w-full border border-stone-300 rounded-lg px-3 py-2 focus:outline-none focus:border-amber-600">
+                </div>
+                <div>
+                    <label class="block text-stone-600 mb-1">เบอร์โทรศัพท์</label>
+                    <input type="tel" required placeholder="08X-XXX-XXXX" class="w-full border border-stone-300 rounded-lg px-3 py-2 focus:outline-none focus:border-amber-600">
+                </div>
+                <div>
+                    <label class="block text-stone-600 mb-1">ที่อยู่จัดส่ง</label>
+                    <textarea required rows="2" placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์" class="w-full border border-stone-300 rounded-lg px-3 py-2 focus:outline-none focus:border-amber-600"></textarea>
+                </div>
+                <div>
+                    <label class="block text-stone-600 mb-1">ช่องทางชำระเงิน</label>
+                    <select id="payment-method" onchange="toggleQR()" class="w-full border border-stone-300 rounded-lg px-3 py-2">
+                        <option value="promptpay">สแกน QR พร้อมเพย์</option>
+                        <option value="credit">บัตรเครดิต / เดบิต</option>
+                    </select>
+                </div>
+
+                <!-- Mock PromptPay QR -->
+                <div id="qr-section" class="bg-stone-100 p-4 rounded-lg text-center">
+                    <p class="text-xs text-stone-500 mb-2">สแกน QR Code เพื่อชำระเงิน (ตัวอย่าง)</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=PromptPay-Perfume-Store" alt="QR Code" class="mx-auto rounded">
+                </div>
+
+                <button type="submit" class="w-full bg-stone-900 text-white py-3 rounded-lg font-medium hover:bg-stone-800 transition">
+                    ยืนยันการสั่งซื้อ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // ข้อมูลสินค้าตัวอย่าง (แก้ไขชื่อ ราคา และรูปภาพได้ที่นี่)
+        const products = [
+            {
+                id: 1,
+                name: "Rose Velvet Intense",
+                category: "floral",
+                categoryName: "Floral",
+                volume: "50 ml",
+                price: 1290,
+                desc: "กลิ่นกุหลาบดามัสก์ผสานวานิลลา นุ่มลึกและเย้ายวน",
+                image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "Sandalwood Noir",
+                category: "woody",
+                categoryName: "Woody",
+                volume: "50 ml",
+                price: 1450,
+                desc: "กลิ่นไม้จันทน์หอมและอำพัน อบอุ่น สุขุม มีระดับ",
+                image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "Citrus Breeze",
+                category: "fresh",
+                categoryName: "Fresh",
+                volume: "50 ml",
+                price: 990,
+                desc: "กลิ่นส้มยูซุและใบชาเขียว สดชื่น กระปรี้กระเปร่า",
+                image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "White Peony Silk",
+                category: "floral",
+                categoryName: "Floral",
+                volume: "100 ml",
+                price: 1890,
+                desc: "กลิ่นดอกโบตั๋นขาวและไวท์มัสก์ อ่อนโยน สะอาดบริสุทธิ์",
+                image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "Cedar & Bergamot",
+                category: "woody",
+                categoryName: "Woody",
+                volume: "100 ml",
+                price: 1790,
+                desc: "กลิ่นไม้ซีดาร์ตัดกับมะกรูดฝรั่ง ทันสมัย ใช้ได้ทุกวัน",
+                image: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "Ocean Mist",
+                category: "fresh",
+                categoryName: "Fresh",
+                volume: "50 ml",
+                price: 1090,
+                desc: "กลิ่นไอทะเลและเกลือสมุทร ให้ความรู้สึกผ่อนคลายอิสระ",
+                image: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        let cart = [];
+
+        // แสดงรายการสินค้า
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                grid.innerHTML += `
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-stone-200 hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="h-64 overflow-hidden bg-stone-100">
+                                <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                            </div>
+                            <div class="p-5">
+                                <div class="flex justify-between items-center text-xs text-amber-700 mb-1">
+                                    <span>${product.categoryName}</span>
+                                    <span>${product.volume}</span>
+                                </div>
+                                <h3 class="text-lg font-medium text-stone-900 mb-1">${product.name}</h3>
+                                <p class="text-stone-500 text-xs mb-4">${product.desc}</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 flex justify-between items-center">
+                            <span class="text-base font-semibold text-stone-900">${product.price.toLocaleString()} ฿</span>
+                            <button onclick="addToCart(${product.id})" class="bg-stone-900 hover:bg-amber-600 text-white text-xs px-4 py-2 rounded-lg transition">
+                                + เพิ่มลงตะกร้า
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // กรองหมวดหมู่
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-stone-900', 'text-white');
+                btn.classList.add('bg-white', 'text-stone-600');
+            });
+            event.target.classList.remove('bg-white', 'text-stone-600');
+            event.target.classList.add('bg-stone-900', 'text-white');
+            renderProducts(category);
+        }
+
+        // เพิ่มสินค้าลงตะกร้า
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        // ปรับจำนวนสินค้าในตะกร้า
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+
+        // อัปเดตหน้าตาตะกร้า
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countEl.innerText = totalQty;
+            totalEl.innerText = `${totalPrice.toLocaleString()} บาท`;
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `<p class="text-center text-stone-400 text-sm py-8">ยังไม่มีสินค้าในตะกร้า</p>`;
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center border-b border-stone-100 pb-3">
+                    <div>
+                        <h4 class="text-sm font-medium">${item.name}</h4>
+                        <p class="text-xs text-stone-500">${item.price.toLocaleString()} ฿ x ${item.qty}</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 bg-stone-200 rounded text-xs">-</button>
+                        <span class="text-xs w-4 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 bg-stone-200 rounded text-xs">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+        }
+
+        function openCheckout() {
+            toggleCart();
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleQR() {
+            const method = document.getElementById('payment-method').value;
+            const qr = document.getElementById('qr-section');
+            qr.style.display = method === 'promptpay' ? 'block' : 'none';
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            alert('สั่งซื้อสำเร็จ! ขอบคุณที่ใช้บริการ L\'ESSENCE');
+            cart = [];
+            updateCartUI();
+            closeCheckout();
+        }
+
+        // เริ่มต้นทำงาน
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
